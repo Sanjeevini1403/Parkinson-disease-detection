@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parkinson Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="heading-box">
+        <h2>Parkinson Disease</h2>
+    </div>
+
+    <div class="container">
+        <form method="post">
+            <label>MDVP:Fo (Hz)</label>
+            <input type="text" name="fo" required>
+
+            <label>MDVP:Fhi (Hz)</label>
+            <input type="text" name="fhi" required>
+
+            <label>MDVP:Flo (Hz)</label>
+            <input type="text" name="flo" required>
+
+            <label>Jitter (%)</label>
+            <input type="text" name="jitter" required>
+
+            <label>Shimmer</label>
+            <input type="text" name="shimmer" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            <h2 class="result" style="color: {{ color }};">{{ result }}</h2>
+            <p class="advice">{{ advice }}</p>
+
+        
+            <p class="risk-box {% if risk == 'High Risk' %}risk-high{% elif risk == 'Moderate Risk' %}risk-moderate{% else %}risk-low{% endif %}">
+                <b>Risk Level:</b> {{ risk }}
+            </p>
+
+        
+            <div class="bar">
+                <div class="fill" style="width: {{ confidence }}%;"></div>
+            </div>
+            <p class="advice">Confidence: {{ confidence }}%</p>
+
+            
+            <h3>Feature Explanation</h3>
+            <ul>
+                <li><b>Fo:</b> Base frequency of voice</li>
+                <li><b>Fhi:</b> Highest voice frequency</li>
+                <li><b>Flo:</b> Lowest voice frequency</li>
+                <li><b>Jitter:</b> Voice frequency variation</li>
+                <li><b>Shimmer:</b> Voice amplitude variation</li>
+            </ul>
+
+    
+            {% if shap_features %}
+            <div class="shap-box">
+                <h3>Top Contributing Features (SHAP)</h3>
+                <ul>
+                    {% for f, val in shap_features %}
+                        <li>{{ f }} : {{ val }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>

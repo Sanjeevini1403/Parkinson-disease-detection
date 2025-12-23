@@ -1,0 +1,120 @@
+/* Body & container */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* Heading Box */
+.heading-box {
+    text-align: center;          
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;                
+    padding: 20px 0;             
+    border-radius: 12px;         
+    font-size: 36px;             
+    font-weight: bold;            
+    margin-bottom: 30px;         
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+}
+
+/* Form Elements */
+label {
+    font-size: 14px;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 15px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+/* Result & Advice */
+.result {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.result-box, .advice {
+    margin-top: 8px;
+    padding: 12px;
+    background: #f4f4f4;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.advice {
+    font-size: 13px;
+    color: #444;
+}
+
+/* Confidence Progress Bar */
+.bar {
+    width: 100%;
+    height: 12px;
+    background: #ddd;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+.fill {
+    height: 100%;
+    background: #667eea;
+    border-radius: 6px;
+}
+
+/* Risk Level Box */
+.risk-box {
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+.risk-high { background-color: #e53e3e; }
+.risk-moderate { background-color: #ed8936; }
+.risk-low { background-color: #48bb78; }
+
+/* SHAP Feature Box */
+.shap-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 6px;
+    font-weight: bold;
+    color: #333;
+}
